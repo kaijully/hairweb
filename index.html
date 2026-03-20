@@ -691,21 +691,35 @@
             padding-top: 20px;
         }
         
-        /* Success message */
-        .success-message {
+        /* Message styles */
+        .message-overlay {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(46, 204, 113, 0.95);
-            color: white;
-            padding: 20px 40px;
+            padding: 25px 50px;
             border-radius: 15px;
             backdrop-filter: blur(20px);
             z-index: 10000;
-            animation: fadeIn 0.3s ease;
-            font-weight: 500;
             text-align: center;
+            font-weight: 500;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-success {
+            background: rgba(46, 204, 113, 0.95);
+            color: white;
+        }
+        
+        .message-error {
+            background: rgba(231, 76, 60, 0.95);
+            color: white;
+        }
+        
+        .message-loading {
+            background: rgba(52, 152, 219, 0.95);
+            color: white;
         }
         
         @keyframes fadeIn {
@@ -825,7 +839,7 @@
             <nav class="glass">
                 <div class="logo" onclick="showPage('home')">
                     <div class="logo-icon">💇🏾‍♀️</div>
-                    <span>Sharie Touch salon</span>
+                    <span>Shazzy Touch</span>
                 </div>
                 <div class="nav-links">
                     <a href="#" onclick="showPage('home')" class="active">Home</a>
@@ -845,7 +859,7 @@
                     <div class="placeholder">💇🏾‍♀️✨</div>
                 </div>
                 <div class="hero-content">
-                    <h1>Welcome to Sharie Touch salon</h1>
+                    <h1>Welcome to Shazzy Touch</h1>
                     <p>Looking for beautiful braids and twists at pocket-friendly prices? Look no further! Shazzy Touch Salon offers smart, neat, and stylish protective styles at affordable prices because beauty shouldn't break the bank.</p>
                     <button class="cta-button" onclick="showPage('services')">Explore Services</button>
                 </div>
@@ -855,7 +869,7 @@
                 <div class="feature-card glass">
                     <div class="feature-icon">💇🏾‍♀️</div>
                     <h3>Expert Stylist</h3>
-                    <p>Shaz has years of experience in all braiding and twisting techniques including knotless, twists, rastas, and crochet styles.</p>
+                    <p>Shazzy has years of experience in all braiding and twisting techniques including knotless, twists, rastas, and crochet styles.</p>
                 </div>
                 
                 <div class="feature-card glass">
@@ -1062,20 +1076,35 @@
                         </div>
                         <div class="form-group">
                             <label for="service">Service Interested In</label>
-                            <select id="service" name="service">
+                            <select id="service" name="service" required>
                                 <option value="">Select a service</option>
-                                <option value="natural-hair-twists">Natural Hair Twists - KSh 350</option>
-                                <option value="twists-x-braids">Twists x Braids - KSh 680</option>
-                                <option value="knotless-twists">Knotless Twists - KSh 700</option>
-                                <option value="rastas">Rastas (Shoulder Length) - KSh 600</option>
-                                <option value="knotless-braids-curls">Knotless Braids with Curls - KSh 900</option>
-                                <option value="backlines">Backlines - KSh 400</option>
-                                <option value="makeba">Makeba - KSh 650</option>
+                                <option value="Natural Hair Twists - KSh 350">Natural Hair Twists - KSh 350</option>
+                                <option value="Twists x Braids - KSh 680">Twists x Braids - KSh 680</option>
+                                <option value="Knotless Twists - KSh 700">Knotless Twists - KSh 700</option>
+                                <option value="Rastas (Shoulder Length) - KSh 600">Rastas (Shoulder Length) - KSh 600</option>
+                                <option value="Knotless Braids with Curls - KSh 900">Knotless Braids with Curls - KSh 900</option>
+                                <option value="Backlines - KSh 400">Backlines - KSh 400</option>
+                                <option value="Makeba - KSh 650">Makeba - KSh 650</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="date">Preferred Date</label>
                             <input type="date" id="date" name="date">
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <select id="time" name="time">
+                                <option value="">Select a time</option>
+                                <option value="9:00 AM">9:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="1:00 PM">1:00 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                                <option value="3:00 PM">3:00 PM</option>
+                                <option value="4:00 PM">4:00 PM</option>
+                                <option value="5:00 PM">5:00 PM</option>
+                            </select>
                         </div>
                         <div class="form-group">
                             <label for="message">Message / Special Requests</label>
@@ -1086,13 +1115,13 @@
                 </div>
 
                 <div class="contact-info glass">
-                    <h2>Contact Sharie</h2>
+                    <h2>Contact Shazzy</h2>
                     
                     <div class="contact-item">
                         <div class="contact-item-icon">📞</div>
                         <div class="contact-item-text">
-                            <h4>Phone </h4>
-                            <p>+254 792272195</p>
+                            <h4>Phone / WhatsApp</h4>
+                            <p>+254 712 345 678</p>
                         </div>
                     </div>
 
@@ -1100,7 +1129,7 @@
                         <div class="contact-item-icon">📍</div>
                         <div class="contact-item-text">
                             <h4>Location</h4>
-                            <p>Machakos university, Machakos<br>Kenya</p>
+                            <p>CBD, Nairobi<br>Kenya</p>
                         </div>
                     </div>
 
@@ -1108,15 +1137,15 @@
                         <div class="contact-item-icon">📧</div>
                         <div class="contact-item-text">
                             <h4>Email</h4>
-                            <p>sharonmbeteisaiah@gmail.com</p>
+                            <p>shazzy@shazzytouch.com</p>
                         </div>
                     </div>
 
                     <div class="contact-item">
                         <div class="contact-item-icon">📷</div>
                         <div class="contact-item-text">
-                            <h4>WhatsApp</h4>
-                            <p>254792272195</p>
+                            <h4>Instagram</h4>
+                            <p>@shazzytouch</p>
                         </div>
                     </div>
 
@@ -1145,13 +1174,13 @@
         <div class="container">
             <footer class="glass">
                 <div class="footer-links">
-                    <a onclick="showPage('about')">About Sharie</a>
+                    <a onclick="showPage('about')">About Shazzy</a>
                     <a onclick="showPage('services')">Services</a>
                     <a onclick="showPage('contact')">Book Now</a>
                     <a href="#">Privacy Policy</a>
                 </div>
                 <div class="copyright">
-                    &copy; 2026 Sharie Touch Salon. All rights reserved. | Where beauty meets expertise 💇🏾‍♀️<br>
+                    &copy; 2024 Shazzy Touch Salon. All rights reserved. | Where beauty meets expertise 💇🏾‍♀️<br>
                     Natural Hair Twists | Twists x Braids | Knotless Twists | Rastas | Knotless Braids with Curls | Backlines | Makeba
                 </div>
             </footer>
@@ -1187,33 +1216,98 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Form submission handling
-        const form = document.getElementById('appointmentForm');
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Create success message
-                const successMsg = document.createElement('div');
-                successMsg.className = 'success-message';
-                successMsg.innerHTML = '✓ Appointment Request Sent!<br>Shazzy will get back to you soon. 💇🏾‍♀️';
-                
-                document.body.appendChild(successMsg);
-                
-                // Remove message after 3 seconds
-                setTimeout(() => {
-                    successMsg.remove();
-                }, 3000);
-                
-                // Reset form
-                this.reset();
-            });
+        // Function to show messages
+        function showMessage(text, type) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message-overlay message-${type}`;
+            msgDiv.innerHTML = text;
+            document.body.appendChild(msgDiv);
+            
+            setTimeout(() => {
+                msgDiv.remove();
+            }, 4000);
         }
 
-        // Initialize - ensure home page is visible
+        // Setup appointment form when page loads
         document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
             showPage('home');
+            
+            // Get the form
+            const form = document.getElementById('appointmentForm');
+            
+            if (form) {
+                // IMPORTANT: CHANGE THIS TO SHAZZY'S REAL EMAIL ADDRESS
+                const SHAZZY_EMAIL = 'juliusang5860@gmail.com'; // 👈 REPLACE WITH SHAZZY'S EMAIL
+                
+                // Set form action
+                form.action = `https://formsubmit.co/${SHAZZY_EMAIL}`;
+                form.method = 'POST';
+                
+                // Add required hidden fields if they don't exist
+                if (!form.querySelector('input[name="_subject"]')) {
+                    const subject = document.createElement('input');
+                    subject.type = 'hidden';
+                    subject.name = '_subject';
+                    subject.value = '📅 New Appointment - Shazzy Touch Salon';
+                    form.appendChild(subject);
+                }
+                
+                if (!form.querySelector('input[name="_captcha"]')) {
+                    const captcha = document.createElement('input');
+                    captcha.type = 'hidden';
+                    captcha.name = '_captcha';
+                    captcha.value = 'false';
+                    form.appendChild(captcha);
+                }
+                
+                if (!form.querySelector('input[name="_template"]')) {
+                    const template = document.createElement('input');
+                    template.type = 'hidden';
+                    template.name = '_template';
+                    template.value = 'table';
+                    form.appendChild(template);
+                }
+                
+                // Handle form submission
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading message
+                    showMessage('📧 Sending your appointment request...', 'loading');
+                    
+                    try {
+                        const formData = new FormData(form);
+                        
+                        // Add booking timestamp
+                        const timestamp = new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi' });
+                        formData.append('Booking Time', timestamp);
+                        
+                        // Send the form
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+                        
+                        if (response.ok) {
+                            // Success!
+                            showMessage('✓ Appointment Sent! Shazzy will contact you within 24 hours. 💇🏾‍♀️', 'success');
+                            form.reset();
+                        } else {
+                            throw new Error('Failed to send');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        showMessage('❌ Error sending. Please call Shazzy directly: 📞 0712 345 678', 'error');
+                    }
+                });
+            } else {
+                console.log('Form not found on this page');
+            }
         });
     </script>
 </body>
-</html>
+</html> 
