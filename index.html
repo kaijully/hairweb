@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shazzy Touch Salon - Professional Braiding & Crocheting</title>
+    <style>
+        /* ============================================
+           SHAZZY TOUCH SALON - Complete Styling
+           ============================================ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #0c0c0c 0%,
+                #1a1a2e 15%,
+                #16213e 35%,
+                #0f3460 50%,
+                #533a7d 70%,
+                #8b5a8c 85%,
+                #a0616a 100%
+            );
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background elements */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+        }
+        
+        .shape:nth-child(1) {
+            width: 120px;
+            height: 80px;
+            border-radius: 15px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            transform: rotate(15deg);
+        }
+        
+        .shape:nth-child(2) {
+            width: 90px;
+            height: 140px;
+            border-radius: 12px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            transform: rotate(-20deg);
+        }
+        
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 60px;
+            border-radius: 10px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+            transform: rotate(25deg);
+        }
+        
+        .shape:nth-child(4) {
+            width: 80px;
+            height: 120px;
+            border-radius: 8px;
+            top: 10%;
+            right: 30%;
+            animation-delay: 1s;
+            transform: rotate(-10deg);
+        }
+        
+        .shape:nth-child(5) {
+            width: 110px;
+            height: 70px;
+            border-radius: 14px;
+            bottom: 40%;
+            right: 20%;
+            animation-delay: 3s;
+            transform: rotate(30deg);
+        }
+        
+        .shape:nth-child(6) {
+            width: 95px;
+            height: 95px;
+            border-radius: 20px;
+            top: 40%;
+            left: 5%;
+            animation-delay: 5s;
+            transform: rotate(-15deg);
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(var(--start-rotation, 0deg));
+            }
+            50% {
+                transform: translateY(-20px)
+                    rotate(calc(var(--start-rotation, 0deg) + 180deg));
+            }
+        }
+        
+        /* Glass container styles */
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Header styles */
+        header {
+            padding: 20px;
+            position: relative;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation styles */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Page system */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Home page styles */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 50px 40px;
+            margin-bottom: 50px;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-image .placeholder {
+            width: 100%;
+            max-width: 350px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero-content {
+            text-align: left;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 14px 35px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Features grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            padding: 35px 25px;
+            text-align: center;
+            color: white;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        /* About page styles */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+        
+        .about-text {
+            padding: 40px;
+            color: white;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 18px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 8px;
+        }
+        
+        /* Team section */
+        .team-section {
+            margin-bottom: 60px;
+        }
+        
+        .team-section h2 {
+            font-size: 2.5rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .team-member {
+            padding: 35px 25px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-avatar {
+            width: 110px;
+            height: 110px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover .team-avatar {
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .team-member h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .team-member .role {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+        }
+        
+        .team-member .bio {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 18px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+        
+        .team-social a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        /* Services page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .service-card {
+            padding: 35px 30px;
+            color: white;
+            text-align: left;
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 15px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: white;
+        }
+        
+        .service-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 10px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .service-features li:before {
+            content: "💇🏾‍♀️";
+            position: absolute;
+            left: 0;
+            font-size: 14px;
+        }
+        
+        .price-tag {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Contact page */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-form, .contact-info {
+            padding: 40px;
+            color: white;
+        }
+        
+        .contact-form h2, .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group select option {
+            background: #1a1a2e;
+            color: white;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .contact-item-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 22px;
+        }
+        
+        .contact-item-text h4 {
+            color: white;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .contact-item-text p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+        }
+        
+        .business-hours {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        #footer {
+            margin-top: 60px;
+            padding: 20px 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+        
+        /* Success message */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(46, 204, 113, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        /* Price highlight */
+        .price-highlight {
+            color: #ffd966;
+            font-weight: bold;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page {
+                padding: 20px 15px 30px;
+            }
+            
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 35px 25px;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+            
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 22px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero .placeholder {
+                width: 200px;
+                height: 200px;
+                font-size: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container">
+            <nav class="glass">
+                <div class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">💇🏾‍♀️</div>
+                    <span>Sharie Touch salon</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home')" class="active">Home</a>
+                    <a href="#" onclick="showPage('about')">About</a>
+                    <a href="#" onclick="showPage('services')">Services</a>
+                    <a href="#" onclick="showPage('contact')">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="container">
+            <section class="hero glass">
+                <div class="hero-image">
+                    <div class="placeholder">💇🏾‍♀️✨</div>
+                </div>
+                <div class="hero-content">
+                    <h1>Welcome to Sharie Touch salon</h1>
+                    <p>Looking for beautiful braids and twists at pocket-friendly prices? Look no further! Shazzy Touch Salon offers smart, neat, and stylish protective styles at affordable prices because beauty shouldn't break the bank.</p>
+                    <button class="cta-button" onclick="showPage('services')">Explore Services</button>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="feature-card glass">
+                    <div class="feature-icon">💇🏾‍♀️</div>
+                    <h3>Expert Stylist</h3>
+                    <p>Shaz has years of experience in all braiding and twisting techniques including knotless, twists, rastas, and crochet styles.</p>
+                </div>
+                
+                <div class="feature-card glass">
+                    <div class="feature-icon">✨</div>
+                    <h3>Premium Products</h3>
+                    <p>We use only high-quality hair extensions, moisturizers, and scalp treatments to keep your natural hair healthy and strong.</p>
+                </div>
+                
+                <div class="feature-card glass">
+                    <div class="feature-icon">🛋️</div>
+                    <h3>Relaxing Atmosphere</h3>
+                    <p>Enjoy a clean, comfortable space with complimentary beverages while you get pampered by Shazzy.</p>
+                </div>
+            
+                <div class="feature-card glass">
+                    <div class="feature-icon">💕</div>
+                    <h3>Scalp Care</h3>
+                    <p>Gentle tension techniques and soothing scalp treatments that prioritize your comfort and hair health.</p>
+                </div>
+            
+                <div class="feature-card glass">
+                    <div class="feature-icon">📅</div>
+                    <h3>Flexible Booking</h3>
+                    <p>Easy scheduling, weekend appointments, and group bookings available for you and your girls.</p>
+                </div>
+            
+                <div class="feature-card glass">
+                    <div class="feature-icon">💎</div>
+                    <h3>Custom Styles</h3>
+                    <p>From classic looks to trending styles, Shazzy works with you to create the perfect look that matches your vibe.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <div class="container">
+            <section class="about-content">
+                <div class="about-text glass">
+                    <h2>About Shazzy Touch</h2>
+                    <p>At <strong>Shazzy Touch Salon</strong>, we believe that every woman deserves to feel confident and beautiful. Our braiding and twisting expertise combines traditional techniques with modern trends to create stunning looks that celebrate your unique style and natural beauty.</p>
+                    <p>Founded by <strong>Shazzy</strong>, a passionate stylist who turned her love for hair into a thriving business. Shazzy specializes in protective styles that not only look gorgeous but also promote healthy hair growth.</p>
+                    <p>From natural hair twists to knotless braids with curls, and beautiful rastas, Shazzy takes the time to understand your vision and bring it to life with precision, care, and attention to detail. Your hair health and satisfaction are her top priorities at pocket-friendly prices because beauty shouldn't break the bank!</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-card glass">
+                        <div class="stat-number">600+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Years Serving You</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number">⭐ 4.9</div>
+                        <div class="stat-label">Client Rating</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-section">
+                <h2>Meet Shazzy</h2>
+                <div class="team-grid">
+                    <div class="team-member glass">
+                        <div class="team-avatar">💇🏾‍♀️</div>
+                        <h3>Shazzy</h3>
+                        <p class="role">Master Braider & Stylist</p>
+                        <p class="bio">8+ years of experience specializing in knotless braids, twists, rastas, and custom protective styles. Shazzy is known for her gentle hands, attention to detail, and making every client feel beautiful and valued.</p>
+                        <div class="team-social">
+                            <a href="#" title="Instagram">📷</a>
+                            <a href="#" title="Book Appointment">📅</a>
+                            <a href="#" title="Call">📞</a>
+                        </div>
+                    </div>
+                    <div class="team-member glass">
+                        <div class="team-avatar">💆🏾‍♀️</div>
+                        <h3>Scalp Care Specialist</h3>
+                        <p class="role">Hair Health Expert</p>
+                        <p class="bio">Our team ensures your natural hair stays healthy with proper pre-styling care, deep conditioning, and scalp treatments that promote growth and strength.</p>
+                        <div class="team-social">
+                            <a href="#" title="Learn More">💕</a>
+                            <a href="#" title="Tips">📝</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <div class="container">
+            <section class="hero glass">
+                <div class="hero-content" style="text-align: center; width: 100%;">
+                    <h1>Our Services</h1>
+                    <p>Professional braiding and twisting at prices you'll love - because beauty shouldn't break the bank!</p>
+                </div>
+            </section>
+
+            <section class="services-grid">
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">🌀</div>
+                        <h3>Natural Hair Twists</h3>
+                    </div>
+                    <p>Beautiful twists on natural hair that protect and style your natural texture.</p>
+                    <ul class="service-features">
+                        <li>Natural Hair Twists - <span class="price-highlight">KSh 350</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">✨</div>
+                        <h3>Twists x Braids</h3>
+                    </div>
+                    <p>Combination style featuring both twists and braids for a unique look.</p>
+                    <ul class="service-features">
+                        <li>Twists x Braids - <span class="price-highlight">KSh 680</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">💫</div>
+                        <h3>Knotless Twists</h3>
+                    </div>
+                    <p>Gentle on edges with a seamless, natural-looking finish that's lightweight and comfortable.</p>
+                    <ul class="service-features">
+                        <li>Knotless Twists - <span class="price-highlight">KSh 700</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">🔮</div>
+                        <h3>Rastas (Shoulder Length)</h3>
+                    </div>
+                    <p>Classic rastas that give you a bold, stylish look with protective benefits.</p>
+                    <ul class="service-features">
+                        <li>Normal Rastas (Shoulder Length) - <span class="price-highlight">KSh 600</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">💎</div>
+                        <h3>Knotless Braids with Curls</h3>
+                    </div>
+                    <p>Beautiful knotless braids with curly ends for a trendy, feminine look.</p>
+                    <ul class="service-features">
+                        <li>Knotless Braids with Curls (Medium Size) - <span class="price-highlight">KSh 900</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">⚡</div>
+                        <h3>Backlines</h3>
+                    </div>
+                    <p>Clean, neat backline patterns that frame your face beautifully.</p>
+                    <ul class="service-features">
+                        <li>Backlines - <span class="price-highlight">KSh 400</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass">
+                    <div class="service-header">
+                        <div class="service-icon">🌟</div>
+                        <h3>Makeba</h3>
+                    </div>
+                    <p>Stylish Makeba style that gives you a chic and sophisticated look.</p>
+                    <ul class="service-features">
+                        <li>Makeba - <span class="price-highlight">KSh 650</span></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="container">
+            <section class="contact-grid">
+                <div class="contact-form glass">
+                    <h2>Book Your Appointment</h2>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="natural-hair-twists">Natural Hair Twists - KSh 350</option>
+                                <option value="twists-x-braids">Twists x Braids - KSh 680</option>
+                                <option value="knotless-twists">Knotless Twists - KSh 700</option>
+                                <option value="rastas">Rastas (Shoulder Length) - KSh 600</option>
+                                <option value="knotless-braids-curls">Knotless Braids with Curls - KSh 900</option>
+                                <option value="backlines">Backlines - KSh 400</option>
+                                <option value="makeba">Makeba - KSh 650</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" name="date">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message / Special Requests</label>
+                            <textarea id="message" name="message" placeholder="Tell me about the style you want..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">Book Appointment</button>
+                    </form>
+                </div>
+
+                <div class="contact-info glass">
+                    <h2>Contact Sharie</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div class="contact-item-text">
+                            <h4>Phone </h4>
+                            <p>+254 792272195</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-text">
+                            <h4>Location</h4>
+                            <p>Machakos university, Machakos<br>Kenya</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div class="contact-item-text">
+                            <h4>Email</h4>
+                            <p>sharonmbeteisaiah@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📷</div>
+                        <div class="contact-item-text">
+                            <h4>WhatsApp</h4>
+                            <p>254792272195</p>
+                        </div>
+                    </div>
+
+                    <div class="business-hours">
+                        <h4 style="margin-bottom: 15px;">Business Hours</h4>
+                        <div class="hours-row">
+                            <span>Monday - Friday:</span>
+                            <span>9:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span>Saturday:</span>
+                            <span>9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span>Sunday:</span>
+                            <span>10:00 AM - 4:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+        <div class="container">
+            <footer class="glass">
+                <div class="footer-links">
+                    <a onclick="showPage('about')">About Sharie</a>
+                    <a onclick="showPage('services')">Services</a>
+                    <a onclick="showPage('contact')">Book Now</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 Sharie Touch Salon. All rights reserved. | Where beauty meets expertise 💇🏾‍♀️<br>
+                    Natural Hair Twists | Twists x Braids | Knotless Twists | Rastas | Knotless Braids with Curls | Backlines | Makeba
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 'home';
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') === `showPage('${pageId}')`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            currentPage = pageId;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form submission handling
+        const form = document.getElementById('appointmentForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Create success message
+                const successMsg = document.createElement('div');
+                successMsg.className = 'success-message';
+                successMsg.innerHTML = '✓ Appointment Request Sent!<br>Shazzy will get back to you soon. 💇🏾‍♀️';
+                
+                document.body.appendChild(successMsg);
+                
+                // Remove message after 3 seconds
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 3000);
+                
+                // Reset form
+                this.reset();
+            });
+        }
+
+        // Initialize - ensure home page is visible
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
